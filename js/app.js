@@ -72,4 +72,25 @@ const views = {
 function soon(r) {
   return `<h1>${r.label}</h1><p class="sub">Not built yet.</p>
   <div class="empty">This tool is scheduled for Phase ${r.phase}. Nothing here is saved or generated yet.</div>
-  <div class="row" style="margin-top:16px"><a class="btn" href
+  <div class="row" style="margin-top:16px"><a class="btn" href="#dashboard" style="text-decoration:none">Back to dashboard</a></div>`;
+}
+
+function bind() {
+  document.querySelectorAll('[data-theme-pick]').forEach(b => b.onclick = () => { update({ theme: b.dataset.themePick }); render(); });
+  document.querySelectorAll('[data-accent]').forEach(b => b.onclick = () => { update({ accent: b.dataset.accent }); render(); });
+  const c = $('#custom'); if (c) c.onchange = () => { update({ accent: c.value }); render(); };
+  const rs = $('#reset'); if (rs) rs.onclick = () => { update({ theme: 'dark', accent: '#7c9cff' }); render(); };
+  const sn = $('#save-name'); if (sn) sn.onclick = () => {
+    const v = $('#name').value.trim(); update({ name: v });
+    $('#msg').textContent = v ? 'Saved.' : 'Name cleared.'; };
+}
+
+function render() {
+  const id = current(), r = route(id);
+  $('#sheet').hidden = true;
+  $('#view').innerHTML = views[id] ? views[id]() : soon(r);
+  nav(); bind();
+  document.title = `${r.label} · CreatorKit`;
+}
+window.addEventListener('hashchange', () => { render(); $('#view').scrollTop = 0; });
+applyTheme(); render();
