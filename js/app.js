@@ -1,6 +1,6 @@
 import { storage } from './storage.js';
 import { settings, update, applyTheme, ACCENTS } from './theme.js';
-
+import { toolViews, toolBind } from './tools.js';
 // phase = when the tool gets built. Unbuilt tools show an honest "not built yet" screen.
 const ROUTES = [
   { id: 'dashboard', label: 'Dashboard', ico: 'D' },
@@ -88,8 +88,9 @@ function bind() {
 function render() {
   const id = current(), r = route(id);
   $('#sheet').hidden = true;
-  $('#view').innerHTML = views[id] ? views[id]() : soon(r);
-  nav(); bind();
+    const v = views[id] || toolViews[id];
+  $('#view').innerHTML = v ? v() : soon(r);
+    nav(); bind(); toolBind(id, render);
   document.title = `${r.label} · CreatorKit`;
 }
 window.addEventListener('hashchange', () => { render(); $('#view').scrollTop = 0; });
