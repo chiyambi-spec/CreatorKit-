@@ -96,7 +96,7 @@ function render() {
 window.addEventListener('hashchange', () => { render(); $('#view').scrollTop = 0; });const toggle = $('#collapse');
 const setCollapsed = on => {
   document.body.classList.toggle('nav-collapsed', on);
-  toggle.textContent = on ? '»' : '«';
+    toggle.textContent = on ? '+' : '«';
   toggle.setAttribute('aria-label', on ? 'Expand menu' : 'Collapse menu');
   storage.set('navCollapsed', on);
 };
