@@ -93,5 +93,13 @@ function render() {
     nav(); bind(); toolBind(id, render);
   document.title = `${r.label} · CreatorKit`;
 }
-window.addEventListener('hashchange', () => { render(); $('#view').scrollTop = 0; });
+window.addEventListener('hashchange', () => { render(); $('#view').scrollTop = 0; });const toggle = $('#collapse');
+const setCollapsed = on => {
+  document.body.classList.toggle('nav-collapsed', on);
+  toggle.textContent = on ? '»' : '«';
+  toggle.setAttribute('aria-label', on ? 'Expand menu' : 'Collapse menu');
+  storage.set('navCollapsed', on);
+};
+toggle.onclick = () => setCollapsed(!document.body.classList.contains('nav-collapsed'));
+setCollapsed(!!storage.get('navCollapsed', false));
 applyTheme(); render();
