@@ -61,3 +61,5 @@ body.nav-collapsed #collapse{left:18px}
 body.nav-collapsed #sidebar{display:none}
 body.nav-collapsed #collapse{top:auto;bottom:20px;left:20px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);border:0;font-size:1.5rem;box-shadow:0 4px 14px #0005}body.nav-collapsed #collapse{font-size:0}
 body.nav-collapsed #collapse::after{content:'+';font-size:1.6rem;line-height:1}
+body:not(.nav-collapsed) #collapse{font-size:0}
+body:not(.nav-collapsed) #collapse::after{content:'\2212';font-size:1.4rem;line-height:1}
