@@ -56,3 +56,7 @@ body.nav-collapsed #sidebar a{font-size:0;gap:0;justify-content:center;padding:8
 body.nav-collapsed #sidebar .ico{font-size:1rem}
 body.nav-collapsed #collapse{left:18px}
 @media(min-width:800px){#collapse{display:block}}
+#sidebar,#view{scrollbar-width:none}
+#sidebar::-webkit-scrollbar,#view::-webkit-scrollbar{display:none}
+body.nav-collapsed #sidebar{display:none}
+body.nav-collapsed #collapse{top:auto;bottom:20px;left:20px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);border:0;font-size:1.5rem;box-shadow:0 4px 14px #0005}
