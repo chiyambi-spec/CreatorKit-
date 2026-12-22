@@ -17,7 +17,11 @@ const ROUTES = [
   { id: 'settings', label: 'Settings', ico: 'G' },
   { id: 'profile', label: 'Profile', ico: 'F' }
 ];
-const TABS = ['dashboard', 'ideas', 'planner', 'assistant'];
+const TABS = ['dashboard', 'ideas', 'planner', 'assistant'];const GROUPS = [['Create', ['ideas', 'hooks', 'scripts', 'planner']], ['Produce', ['assistant', 'editor', 'creator', 'publishing']], ['Manage', ['library', 'history']], ['Account', ['settings', 'profile']]];
+const grouped = (skip, item) => GROUPS.map(([name, ids]) => {
+  const rows = ids.filter(id => !skip.includes(id)).map(id => item(route(id))).join('');
+  return rows ? `<div class="group">${name}</div>${rows}` : '';
+}).join('');
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const route = id => ROUTES.find(r => r.id === id);
