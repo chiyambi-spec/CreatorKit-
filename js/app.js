@@ -30,8 +30,8 @@ const count = key => (storage.get(key, []) || []).length;
 
 function nav() {
   const cur = current();
-  $('#sidebar').innerHTML = '<div class="logo">CreatorKit</div>' + ROUTES.map(r =>
-    `<a href="#${r.id}" class="${r.id === cur ? 'active' : ''}"><span class="ico">${r.ico}</span>${r.label}</a>`).join('');
+    const sideItem = r => `<a href="#${r.id}" class="${r.id === cur ? 'active' : ''}"><span class="ico">${r.ico}</span>${r.label}</a>`;
+  $('#sidebar').innerHTML = '<div class="logo">CreatorKit</div>' + sideItem(route('dashboard')) + grouped([], sideItem);
   const tabs = TABS.map(id => { const r = route(id);
     return `<a href="#${id}" class="${id === cur ? 'active' : ''}"><span class="ico">${r.ico}</span>${r.short || r.label}</a>`; }).join('');
   const inMore = !TABS.includes(cur);
