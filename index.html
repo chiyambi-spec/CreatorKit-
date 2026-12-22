@@ -16,6 +16,14 @@
 <main id="view" tabindex="-1"></main>
 <nav id="tabbar" aria-label="Quick navigation"></nav>
 <div id="sheet" hidden></div>
-<script type="module" src="js/app.js?v=2"></script>
+<script>
+addEventListener('error', e => {
+  const t = document.createElement('pre');
+  t.style.cssText = 'position:fixed;top:60px;left:8px;right:8px;z-index:99;background:#000;color:#f77;padding:8px;font-size:12px;white-space:pre-wrap';
+  t.textContent = (e.message || 'Failed to load: ' + (e.target && (e.target.src || e.target.href))) + ' ' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '');
+  document.body.appendChild(t);
+}, true);
+</script>
+  <script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
