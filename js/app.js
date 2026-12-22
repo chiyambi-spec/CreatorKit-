@@ -101,6 +101,7 @@ window.addEventListener('hashchange', () => { render(); $('#view').scrollTop = 0
 $('#menubtn').onclick = () => document.body.classList.toggle('drawer-open');
 $('#scrim').onclick = () => document.body.classList.remove('drawer-open');
 window.addEventListener('hashchange', () => document.body.classList.remove('drawer-open'));
+const toggle = $('#collapse');
 const setCollapsed = on => {
   document.body.classList.toggle('nav-collapsed', on);
     toggle.textContent = on ? '+' : '+';
