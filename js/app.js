@@ -1,6 +1,7 @@
 import { storage } from './storage.js';
 import { settings, update, applyTheme, ACCENTS } from './theme.js';
 import { toolViews, toolBind } from './tools.js';
+import { pageViews, pageBind } from './pages.js';
 // phase = when the tool gets built. Unbuilt tools show an honest "not built yet" screen.
 const ROUTES = [
   { id: 'dashboard', label: 'Dashboard', ico: 'D' },
