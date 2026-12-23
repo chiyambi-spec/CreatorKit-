@@ -95,7 +95,7 @@ function render() {
   $('#sheet').hidden = true;
       const v = views[id] || toolViews[id] || pageViews[id];
   $('#view').innerHTML = v ? v() : soon(r);
-    nav(); bind(); toolBind(id, render);
+      nav(); bind(); toolBind(id, render); pageBind(id, render);
   document.title = `${r.label} · CreatorKit`;
 }
 window.addEventListener('hashchange', () => { render(); $('#view').scrollTop = 0; });const toggle = $('#collapse');
