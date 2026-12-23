@@ -93,7 +93,7 @@ function bind() {
 function render() {
   const id = current(), r = route(id);
   $('#sheet').hidden = true;
-    const v = views[id] || toolViews[id];
+      const v = views[id] || toolViews[id] || pageViews[id];
   $('#view').innerHTML = v ? v() : soon(r);
     nav(); bind(); toolBind(id, render);
   document.title = `${r.label} · CreatorKit`;
